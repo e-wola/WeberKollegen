@@ -42,7 +42,7 @@ ${both('Kanzlei für Arbeitsrecht in Germering bei München. Wir prüfen Ihr Sch
 </div>
 <div class="hero-art">${cutout()}</div>
 <div class="stat rise"><p class="stat-n">21<small>Tage</small></p><ul aria-hidden="true"><li>${ic('file')}</li><li>${ic('mail')}</li><li>${ic('pen')}</li><li class="go"><a href="#schreiben" tabindex="-1">${ic('out')}</a></li></ul><p>Zeit für die Klage, gerechnet ab Zugang der Kündigung (§&nbsp;4&nbsp;KSchG).</p></div>
-<div class="teaser rise"><figure>${pic('kanzlei', '', '130px').replace('loading="lazy"', '')}<a href="#kontakt" aria-label="Zum Anfrageformular">${ic('out')}</a></figure><div><p>Erstgespräch mit Ihren Unterlagen</p><a href="#kontakt">Termin anfragen</a></div></div>
+<div class="teaser rise"><figure><img src="/img/kanzlei-320.webp" width="320" height="213" alt="" loading="lazy"><a href="#kontakt" aria-label="Zum Anfrageformular">${ic('out')}</a></figure><div><p>Erstgespräch mit Ihren Unterlagen</p><a href="#kontakt">Termin anfragen</a></div></div>
 <div class="hero-switch rise">${switcher()}</div>
 <form class="frist rise" id="kc" novalidate>
 <div class="frist-h"><label for="kc-d">Ihre Klagefrist</label><input type="date" id="kc-d" aria-describedby="kc-out"></div>
@@ -185,10 +185,14 @@ const page = (p) => {
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${p.title}</title><meta name="description" content="${p.desc}">
 ${C.staging || p.noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
-<link rel="canonical" href="${C.url}${p.path}"><meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+${p.file ? '' : `<link rel="canonical" href="${C.url}${p.path}">`}<meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
+<meta property="og:image" content="${C.url}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e9e8e6">${has('favicon.png') ? '<link rel="icon" href="/favicon.png">' : ''}
+${p.art ? '<link rel="preload" as="image" href="/img/waage-500.webp" imagesrcset="/img/waage-500.webp 500w, /img/waage-800.webp 800w" imagesizes="(max-width:900px) 72vw, 440px" fetchpriority="high">' : ''}
+<link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap"></noscript>
 <link rel="stylesheet" href="/css/main.css?v=${ver('css/main.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script></head>
 <body data-view="an">${header(p.path)}<main id="main">${p.body}</main>${footer()}
@@ -197,15 +201,16 @@ ${C.staging || p.noindex ? '<meta name="robots" content="noindex, nofollow">' : 
 };
 
 const pages = [
-  { path: '/', title: 'Anwalt Arbeitsrecht Germering | Weber & Kollegen', desc: 'Kanzlei für Arbeitsrecht in Germering bei München: Kündigung, Aufhebungsvertrag, Abmahnung und Zeugnis. Für Arbeitnehmer und Arbeitgeber.', faq: FAQ,
+  { path: '/', art: true, title: 'Anwalt Arbeitsrecht Germering | Weber & Kollegen', desc: 'Kanzlei für Arbeitsrecht in Germering bei München: Kündigung, Aufhebungsvertrag, Abmahnung und Zeugnis. Für Arbeitnehmer und Arbeitgeber.', faq: FAQ,
     body: hero() + statement() + practice() + letter() + course() + firm() + faq() + contact() },
-  { path: '/leistungen/', title: 'Leistungen Arbeitsrecht Germering | Weber & Kollegen', desc: 'Arbeitsvertrag, Abmahnung, Kündigung, Aufhebungsvertrag, Zeugnis und Betriebsrat: was jetzt wichtig ist, für Beschäftigte und Betriebe.', faq: Object.values(DETAIL).flatMap((d) => d.faq), body: servicesPage() },
+  { path: '/leistungen/', art: true, title: 'Leistungen Arbeitsrecht Germering | Weber & Kollegen', desc: 'Arbeitsvertrag, Abmahnung, Kündigung, Aufhebungsvertrag, Zeugnis und Betriebsrat: was jetzt wichtig ist, für Beschäftigte und Betriebe.', faq: Object.values(DETAIL).flatMap((d) => d.faq), body: servicesPage() },
   { path: '/kontakt/', title: 'Kontakt | Anwalt Arbeitsrecht Germering', desc: 'Weber & Kollegen in Germering erreichen: Telefon, E-Mail, Adresse und vertrauliche Anfrage zu Kündigung, Vertrag oder Zeugnis.', faq: FAQ_KONTAKT, body: contactPage() },
-  { path: '/danke/', noindex: true, title: 'Vielen Dank | Weber & Kollegen', desc: 'Ihre Anfrage ist eingegangen.', body: simple('Anfrage', 'Vielen Dank', `<p>Ihre Angaben sind erfasst. Läuft eine Frist, rufen Sie bitte zusätzlich an: <a href="${tel}">${C.phone}</a>.</p><p><a class="btn btn-k" href="/">Zur Startseite</a></p>`) },
-  { path: '/impressum/', noindex: true, title: 'Impressum | Weber & Kollegen', desc: 'Impressum.', body: simple('Rechtliches', 'Impressum', `<h2>Angaben gemäß § 5 DDG</h2><p>${C.legal}<br>${C.street}<br>${C.zip} ${C.city}</p><h2>Kontakt</h2><p>Telefon: ${C.phone}<br>E-Mail: ${C.email}</p><h2>Berufsbezeichnung</h2><p>Rechtsanwältinnen und Rechtsanwälte (Bundesrepublik Deutschland)</p>`) },
-  { path: '/datenschutz/', noindex: true, title: 'Datenschutz | Weber & Kollegen', desc: 'Datenschutzerklärung.', body: simple('Rechtliches', 'Datenschutz', `<h2>Verantwortlich</h2><p>${C.legal}, ${C.street}, ${C.zip} ${C.city}, ${C.email}</p><h2>Server-Logdateien</h2><p>Beim Aufruf werden technisch notwendige Daten kurzzeitig verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).</p><h2>Anfrageformular</h2><p>Ihre Angaben werden nur zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. a und b DSGVO), unterliegen der anwaltlichen Verschwiegenheit und werden gelöscht, sobald sie nicht mehr erforderlich sind.</p><h2>Rechner</h2><p>Fristen- und Abfindungsrechner laufen ausschließlich in Ihrem Browser. Es wird nichts übertragen.</p><h2>Cookies und Tracking</h2><p>Keine Tracking-Cookies. Die Schrift wird von Fontshare (Indian Type Foundry) geladen. Dabei wird Ihre IP-Adresse an deren Server übertragen (Art. 6 Abs. 1 lit. f DSGVO).</p><h2>Ihre Rechte</h2><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde.</p>`) },
+  { path: '/danke/', noindex: true, title: 'Anfrage | Weber & Kollegen', desc: 'So erreichen Sie Weber & Kollegen.', body: simple('Anfrage', 'Bitte rufen Sie an', `<p>Das Online-Formular ist noch nicht freigeschaltet, Ihre Angaben wurden nicht übermittelt. Sie erreichen uns unter <a href="${tel}">${C.phone}</a> oder <a href="mailto:${C.email}">${C.email}</a>.</p><p><a class="btn btn-k" href="/">Zur Startseite</a></p>`) },
+  { path: '/impressum/', noindex: true, title: 'Impressum | Weber & Kollegen', desc: 'Anbieterkennzeichnung der Weber & Kollegen Arbeitsrecht Partnerschaft mbB in Germering.', body: simple('Rechtliches', 'Impressum', `<h2>Angaben gemäß § 5 DDG</h2><p>${C.legal}<br>${C.street}<br>${C.zip} ${C.city}</p><h2>Kontakt</h2><p>Telefon: ${C.phone}<br>E-Mail: ${C.email}</p><h2>Berufsbezeichnung</h2><p>Rechtsanwältinnen und Rechtsanwälte (Bundesrepublik Deutschland)</p>`) },
+  { path: '/datenschutz/', noindex: true, title: 'Datenschutz | Weber & Kollegen', desc: 'Datenschutzhinweise von Weber & Kollegen: Formular, Rechner, Schrift und Ihre Rechte.', body: simple('Rechtliches', 'Datenschutz', `<h2>Verantwortlich</h2><p>${C.legal}, ${C.street}, ${C.zip} ${C.city}, ${C.email}</p><h2>Server-Logdateien</h2><p>Beim Aufruf werden technisch notwendige Daten kurzzeitig verarbeitet (Art. 6 Abs. 1 lit. f DSGVO).</p><h2>Anfrageformular</h2><p>Ihre Angaben werden nur zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. a und b DSGVO), unterliegen der anwaltlichen Verschwiegenheit und werden gelöscht, sobald sie nicht mehr erforderlich sind.</p><h2>Rechner</h2><p>Fristen- und Abfindungsrechner laufen ausschließlich in Ihrem Browser. Es wird nichts übertragen.</p><h2>Cookies und Tracking</h2><p>Keine Tracking-Cookies. Die Schrift wird von Fontshare (Indian Type Foundry) geladen. Dabei wird Ihre IP-Adresse an deren Server übertragen (Art. 6 Abs. 1 lit. f DSGVO).</p><h2>Ihre Rechte</h2><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde.</p>`) },
   { path: '/404.html', file: true, noindex: true, title: 'Seite nicht gefunden', desc: 'Diese Seite gibt es nicht.', body: simple('Fehler 404', 'Nicht gefunden', `<p>Diese Seite gibt es nicht.</p><p><a class="btn btn-k" href="/">Zur Startseite</a></p>`) }
 ];
 for (const p of pages) { if (p.file) { fs.writeFileSync(`site${p.path}`, page(p)); continue; } const dir = `site${p.path}`; fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(`${dir}index.html`, page(p)); }
-fs.writeFileSync('site/robots.txt', C.staging ? 'User-agent: *\nDisallow: /\n' : 'User-agent: *\nAllow: /\n');
+fs.writeFileSync('site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => !p.noindex).map((p) => `<url><loc>${C.url}${p.path}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('site/robots.txt', C.staging ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${C.url}/sitemap.xml\n`);
 console.log(`built ${pages.length} pages`);

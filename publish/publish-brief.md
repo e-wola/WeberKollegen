@@ -31,7 +31,9 @@ Helles Steingrau, Schwarz und genau ein Orange, eine einzige Grotesk in großen 
 - Static HTML built with Node, GSAP with ScrollTrigger, no cookies, no tracking
 - Font: Switzer (Fontshare)
 - Checked: no horizontal scrolling from 320 to 1440 px on all seven pages; internal links resolve
-- Not measured: Lighthouse, loading speed on real devices
+- Lab measurement (throttled mobile, local server): largest paint 1.4 to 1.8 s on the home page, layout shift 0
+- Keyboard focus and reduced-motion setting checked
+- Not measured: Lighthouse, real devices
 
 ## Text blocks for the case study page (German)
 

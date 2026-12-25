@@ -326,3 +326,20 @@ details p{padding:0 0 24px;color:var(--grey);max-width:38em}
 @media (max-width:900px){.hero-art{position:relative;left:auto;bottom:auto;height:auto;width:min(78%,340px);align-self:center;margin:30px 0 14px}.art-cut{width:min(70%,320px);height:auto;justify-self:center}.art-cut img{width:100%;height:auto}}
 @media (min-width:1181px) and (min-height:721px){.hero-art{left:48.5%;top:0;bottom:auto;height:calc(100% - 300px);width:auto}.hero-switch{left:calc(48.5% + 190px);bottom:190px}}@media (min-width:901px) and (max-height:720px){.hero-art{left:43.5%}}
 @media (min-width:1181px) and (min-height:721px){.hero-art{top:14px;height:calc(100% - 318px)}.hero-switch{left:calc(48.5% + 150px);bottom:186px}}
+
+/* keyboard focus */
+a:focus-visible,button:focus-visible,summary:focus-visible,#nav a:focus-visible{text-decoration:underline!important;text-decoration-thickness:2px;text-underline-offset:5px}
+.btn:focus-visible{filter:brightness(1.25)}.btn-w:focus-visible{background:#fff}
+.brand:focus-visible,#nav a:focus-visible,.idx a:focus-visible,.switch button:focus-visible{background-color:#ffe3d1!important;color:var(--ink)!important;border-radius:9px}
+.burger:focus-visible,.stat li a:focus-visible,.teaser figure a:focus-visible,.clause button:focus-visible{background:var(--accent)!important;color:#fff!important}
+.frist input:focus-visible{background:#ffe3d1}
+.chk input:focus-visible+span{background:#ffe3d1;text-decoration:underline}
+.chips input:focus-visible+span{background:#ffe3d1;color:var(--ink);text-decoration:underline}
+/* contrast of inactive service names and numbers */
+.row h3 button{color:#63615e}
+/* footer word must fit, not be cut off */
+.ft-word{font-size:min(11.2vw,9.6rem);line-height:.9}
+/* hero: keep scales, switch and calculator clear of each other */
+@media (min-width:901px) and (max-width:1180px){.hero-art{left:49%;bottom:310px;width:23%}}
+@media (min-width:1181px) and (min-height:721px){.hero-art{left:49.6%}.hero-switch{left:calc(48.5% + min(150px,9%))}}
+.place a:focus-visible,.chk a:focus-visible{background:#ffe3d1}

@@ -33,11 +33,11 @@
   }
   // GSAP "hero-assemble": statue lifts, panels settle in
   if (G && !reduce && $('.phero')) {
-    if ($('.phero .art')) G.from('.phero .art', { y: 40, opacity: 0, duration: 1, ease: 'power3.out' });
+    if ($('.phero .art')) G.from('.phero .art', { y: 30, duration: 1, ease: 'power3.out' });
     G.from('.phero h1 .ln>span', { yPercent: 105, duration: .9, stagger: .09, ease: 'power4.out' });
   }
   if (G && !reduce && $('.hero-art')) {
-    G.from('.hero-art', { y: 70, opacity: 0, duration: 1.2, ease: 'power3.out' });
+    G.from('.hero-art', { y: 40, duration: 1.2, ease: 'power3.out' });
     G.from('.hero .rise', { y: 24, duration: .8, stagger: .12, delay: .35, ease: 'power2.out', clearProps: 'transform' });
   }
   // GSAP "object-parallax"
@@ -97,7 +97,7 @@
   var ab = $('#ab');
   function severance() {
     var j = parseFloat($('#ab-j').value), g = parseFloat($('#ab-g').value);
-    var years = j > 0 ? Math.floor(j) + (j % 1 >= .5 ? 1 : 0) : 0;
+    var years = j > 0 ? Math.floor(j) + (j % 1 > .5 ? 1 : 0) : 0;
     $('#ab-n').textContent = years > 0 && g > 0 ? Math.round(.5 * g * years).toLocaleString('de-DE') + ' €' : '–';
   }
   if (ab) { ab.addEventListener('input', severance); ab.addEventListener('submit', function (e) { e.preventDefault(); }); }
